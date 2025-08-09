@@ -1,0 +1,12 @@
+from django.db import models
+
+# Create your models here.
+class Student(models.Model):
+    name=models.CharField(max_length=100)
+    college=models.CharField(max_length=100)
+    age=models.IntegerField()
+    city=models.CharField(max_length=100)
+    is_active=models.BooleanField(default=False)
+
+
+

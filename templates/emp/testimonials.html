@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Testimonials</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    
+    {% include 'emp/navbar.html' %}
+
+    <div class="container my-4">
+      <h1 class="text-center mb-4">Testimonials</h1>
+
+      <div class="card shadow">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th>#SNO</th>
+                  <th>Picture</th>
+                  <th>Name</th>
+                  <th>Testimonial</th>
+                  <th>Rating</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for t in testi %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>
+                    <img src="{{ t.picture.url }}" alt="Picture" class="img-thumbnail" style="max-width: 120px;">
+                  </td>
+                  <td>{{ t.name }}</td>
+                  <td>{{ t.testimonial }}</td>
+                  <td>{{ t.rating }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="5" class="text-center text-muted">No testimonials found</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
